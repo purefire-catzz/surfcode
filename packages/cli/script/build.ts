@@ -18,6 +18,7 @@ const singleFlag = process.argv.includes("--single")
 const baselineFlag = process.argv.includes("--baseline")
 const skipInstall = process.argv.includes("--skip-install")
 const sourcemapsFlag = process.argv.includes("--sourcemaps")
+const targetFlag = process.argv.find((arg) => arg.startsWith("--target="))?.split("=", 2)[1]
 const plugin = createSolidTransformPlugin()
 
 const allTargets: {
@@ -40,7 +41,14 @@ const allTargets: {
   { os: "win32", arch: "x64", avx2: false },
 ]
 
-const targets = singleFlag
+const targets = targetFlag
+  ? allTargets.filter((item) => {
+      const targetName = [item.os === "win32" ? "windows" : item.os, item.arch, item.avx2 === false ? "baseline" : undefined, item.abi]
+        .filter(Boolean)
+        .join("-")
+      return targetName === targetFlag
+    })
+  : singleFlag
   ? allTargets.filter((item) => {
       if (item.os !== process.platform || item.arch !== process.arch) return false
       if (item.avx2 === false) return baselineFlag

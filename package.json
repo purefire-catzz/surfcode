@@ -11,12 +11,8 @@
   },
   "files": [
     "bin/surf.cjs",
-    "scripts/install-runtime.cjs",
     "SURF.md"
   ],
-  "scripts": {
-    "postinstall": "node scripts/install-runtime.cjs"
-  },
   "license": "MIT",
   "repository": {
     "type": "git",
