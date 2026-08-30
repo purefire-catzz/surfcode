@@ -3,6 +3,8 @@ const { execFileSync } = require("node:child_process")
 const { existsSync, mkdirSync } = require("node:fs")
 const { join } = require("node:path")
 
+if (process.env.SURF_SKIP_RUNTIME === "1") process.exit(0)
+
 if (process.platform !== "linux" || process.arch !== "x64") {
   console.warn("Surf currently ships a Linux x64 runtime. Build from source on other platforms.")
   process.exit(0)
