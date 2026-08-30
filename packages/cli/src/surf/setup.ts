@@ -109,6 +109,7 @@ export async function ensureSurfEnvironment() {
   } catch {}
   auth.novisurf = { type: "api", key: apiKey }
   await fs.writeFile(authPath, JSON.stringify(auth, null, 2), { mode: 0o600 })
+  process.env.OPENCODE_AUTH_CONTENT = JSON.stringify(auth)
   const modelsPath = stateFile(MODELS_FILE)
   try {
     const models = await discoverModels(apiKey)
