@@ -101,6 +101,14 @@ export async function ensureSurfEnvironment() {
   process.env.NOVISURF_API_KEY = apiKey
 
   await fs.mkdir(Global.Path.state, { recursive: true })
+  await fs.mkdir(Global.Path.data, { recursive: true })
+  const authPath = path.join(Global.Path.data, "auth.json")
+  let auth: Record<string, unknown> = {}
+  try {
+    auth = JSON.parse(await fs.readFile(authPath, "utf8")) as Record<string, unknown>
+  } catch {}
+  auth.novisurf = { type: "api", key: apiKey }
+  await fs.writeFile(authPath, JSON.stringify(auth, null, 2), { mode: 0o600 })
   const modelsPath = stateFile(MODELS_FILE)
   try {
     const models = await discoverModels(apiKey)
